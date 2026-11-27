@@ -53,3 +53,17 @@ Images are original generated artwork, copied into the repository; the screen an
 GitHub Actions runs the tests, builds `dist`, uploads the artifact and deploys Pages. Repository Settings → Pages must use **GitHub Actions**. The workflow requires only the repository's short-lived `GITHUB_TOKEN` with `contents: read`, `pages: write`, and `id-token: write`.
 
 Do not add credentials or personal files to `public/`. Everything in that folder is published. To host at a custom domain root, change Vite's `base`, the metadata URLs and the Pages domain together.
+
+## Channel interiors (28 November 2026)
+
+The seven worlds now have dedicated full-page layouts and nine original generated assets. Direct link: https://ajey95.github.io/Portfolio95-V2/#/creative/storybook/read
+
+- Storybook: cloth-book shelf, illustrated open spread, six reading chapters and page controls.
+- Toonverse: original CRT scene, twenty text-based favourite entries, six filters and selectable storytelling notes.
+- AI Lab: navy/teal project console, three verified project selectors, real architecture and build/learning notes.
+- Robotics: workshop scene, actual RFID/controller/output flow, expandable blueprint notes, roadmap and optional muted rhythm bench.
+- Food: café scene, menu notes, morning/evening atmosphere and original Snack Puff.
+- Family: home/dog scene, values path, public community record and Paw Pal greeting.
+- Projects HQ: searchable/category-filtered archive, real diagrams, stacks, status, source links and shared case studies covering all eleven PRD areas.
+
+See [channel requirements and fidelity ledger](docs/CHANNEL-IMPLEMENTATION.md), [world design system](docs/WORLD-DESIGN.md), and [asset provenance](docs/WORLD-ASSETS.md). Nineteen automated tests cover routing, source integrity and visitor interactions. Full-page and viewport screenshots are in `docs/qa/worlds/`.

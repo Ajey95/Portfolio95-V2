@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowLeft, Shuffle, X, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Shuffle, ChevronDown } from 'lucide-react';
 import { channels, randomOtherChannel } from '../data/channels';
 import Mascot from '../components/Mascot';
-import ChannelContent from '../components/ChannelContent';
 
 export default function Creative({ route, navigate, paused }) {
   const initial = Math.max(0, channels.findIndex(c => c.id === route.page));
   const [index, setIndex] = useState(initial);
   const [tuning, setTuning] = useState(false);
-  const track = useRef(null); const stage = useRef(null); const dial = useRef(null); const dialog = useRef(null);
+  const track = useRef(null); const stage = useRef(null); const dial = useRef(null);
   const current = useRef(initial); const nav = useRef(navigate); const reading = useRef(route.read);
   const tuningTimer = useRef(null); const screenAction = useRef(null);
   nav.current = navigate; reading.current = route.read;
@@ -67,14 +66,6 @@ export default function Creative({ route, navigate, paused }) {
     return () => clearTimeout(tuningTimer.current);
   }, [index]);
 
-  useEffect(() => {
-    const modal = dialog.current;
-    if (route.read && !modal.open) modal.showModal();
-    if (!route.read && modal.open) { modal.close(); screenAction.current?.focus({ preventScroll: true }); }
-    document.body.classList.toggle('world-open', Boolean(route.read));
-    return () => document.body.classList.remove('world-open');
-  }, [route.read]);
-  const close = () => navigate({ mode: 'creative', page: channel.id }, { replace: true, scroll: false });
   return <>
     <div className={`tuning-track ${paused ? 'motion-paused' : ''}`} ref={track}>
       <section className="tv-stage" ref={stage} aria-label="Scroll to tune seven channels" style={{ '--channel-accent': channel.accent, '--screen-color': channel.screen }}>
@@ -101,8 +92,5 @@ export default function Creative({ route, navigate, paused }) {
       </section>
     </div>
     <div className="end-transmission"><p>Every channel is another part of the story.</p><button className="text-button" onClick={() => tune(0)}>Back to the first channel <ArrowRight size={17}/></button></div>
-    <dialog className="world-dialog" ref={dialog} aria-label={`${channel.name} world`} onCancel={e => { e.preventDefault(); close(); }} onClick={e => { if (e.target === dialog.current) close(); }}>
-      <div className="world-dialog-inner" style={{ '--channel-accent': channel.accent }}><button className="close-world" onClick={close} aria-label="Close world"><X size={23}/></button><ChannelContent key={channel.id} channel={channel} navigate={navigate}/></div>
-    </dialog>
   </>;
 }

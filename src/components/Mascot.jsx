@@ -4,6 +4,7 @@ export default function Mascot({ kind = 'book', className = '' }) {
   return <svg className={`mascot ${className}`} viewBox="0 0 200 170" aria-hidden="true">
     <g stroke="#382e25" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
       <path d="M75 135l-10 16m60-16 10 16"/>
+      {kind === 'paw' && <path className="paw-tail" d="M137 127q40 0 37-33 21 40-30 49" fill="#d6ad71"/>}
       {kind === 'book' && <><path d="M28 42q35-15 72 5 37-20 72-5l-8 91q-32-8-64 9-32-17-64-9z" fill="#c98e4c"/><path d="M36 33q34-5 64 17 30-22 64-17l-7 87q-32-5-57 13-25-18-57-13z" fill="#f2d691"/><path d="M100 50v78" fill="none"/></>}
       {kind === 'bot' && <><path d="M100 35V19"/><circle cx="100" cy="15" r="6" fill="#d8b568"/><rect x="47" y="37" width="106" height="99" rx="24" fill="#a1c5ad"/><rect x="61" y="57" width="78" height="58" rx="16" fill="#e8ecd4"/><path d="M47 76H32v30h15m106-30h15v30h-15" fill="#a1c5ad"/></>}
       {kind === 'retro' && <><path d="M81 38 64 18m55 20 17-20"/><rect x="35" y="38" width="130" height="99" rx="20" fill="#dc9e76"/><rect x="48" y="51" width="97" height="71" rx="19" fill="#f5da9f"/><circle cx="154" cy="65" r="4" fill="#594130"/></>}

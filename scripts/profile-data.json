@@ -121,7 +121,20 @@
       "next": "Broaden provider-backed regression cases while preserving clear provenance and reproducible inputs.",
       "repository": "https://github.com/Ajey95/immuno-graph",
       "source": "https://github.com/Ajey95/immuno-graph/blob/ae48704091039c88eab7c04f0c7160eb66f1963b/README.md",
-      "revision": "ae48704091039c88eab7c04f0c7160eb66f1963b"
+      "revision": "ae48704091039c88eab7c04f0c7160eb66f1963b",
+      "goal": "Give an MCP-capable research assistant validated access to computational epitope tools and traceable outputs.",
+      "users": "Researchers and developers exploring computational immunology workflows through an MCP host.",
+      "tradeoffs": [
+        [
+          "Provider breadth vs reproducibility",
+          "Optional live providers expand what the server can do, but availability and configuration vary. Provenance and fixtures make that distinction explicit."
+        ],
+        [
+          "Automation vs approval",
+          "A plan is useful without executing it. Explicit approval of supplied calls keeps the workflow boundary visible."
+        ]
+      ],
+      "lessons": "Typed inputs and provenance are part of the scientific interface. A successful software call is not the same thing as a validated scientific result."
     },
     {
       "id": "drawarch",
@@ -164,7 +177,20 @@
       "next": "Expand visual regression references and compare rendered outputs alongside structural checks.",
       "repository": "https://github.com/Ajey95/drawarch-mcp",
       "source": "https://github.com/Ajey95/drawarch-mcp/blob/f5ab89d4a5ce72321b6ad606466776740c5a137b/README.md",
-      "revision": "f5ab89d4a5ce72321b6ad606466776740c5a137b"
+      "revision": "f5ab89d4a5ce72321b6ad606466776740c5a137b",
+      "goal": "Produce portable architecture diagrams with native editable shapes and connectors, rather than a flattened picture.",
+      "users": "Developers and technical writers using an MCP-capable host to create or recreate architecture diagrams.",
+      "tradeoffs": [
+        [
+          "Editability vs visual approximation",
+          "Native shapes remain maintainable, but reference interpretation and layout need review. Structural validity alone cannot prove a visual match."
+        ],
+        [
+          "Host reasoning vs server scope",
+          "The host supplies the interpreted scene graph. Keeping rendering separate makes the server useful without a second model or API key."
+        ]
+      ],
+      "lessons": "A diagram is both a picture and structured data. Validation needs to respect the editable document, while visual review checks the rendered result."
     },
     {
       "id": "maatla",
@@ -209,7 +235,20 @@
       "demo": "https://github.com/Ajey95/Maatla/blob/main/docs/demo/Maatla-fast-text-60s.mp4",
       "repository": "https://github.com/Ajey95/Maatla",
       "source": "https://github.com/Ajey95/Maatla/blob/97e810a1e51d9296ce506ca24534c6bc1d0d423b/README.md",
-      "revision": "97e810a1e51d9296ce506ca24534c6bc1d0d423b"
+      "revision": "97e810a1e51d9296ce506ca24534c6bc1d0d423b",
+      "goal": "Assist a Telugu seller during a multilingual conversation while keeping the exact outgoing reply under human control.",
+      "users": "Two participants in the documented Telugu–Hinglish seller/buyer browser-call scenario.",
+      "tradeoffs": [
+        [
+          "Assistance speed vs user control",
+          "Private provisional cues can help during a call. Buyer-facing speech still requires review of the exact reply, and edits invalidate approval."
+        ],
+        [
+          "Local demonstration vs remote reliability",
+          "A local prototype can demonstrate the flow. Remote calls introduce HTTPS, TURN, provider configuration and two-device testing requirements."
+        ]
+      ],
+      "lessons": "Listening, drafting, approval and speech delivery are separate states. A change to the draft must also change what is authorised to be spoken."
     },
     {
       "id": "trolleymakers",
@@ -229,10 +268,9 @@
         "Keil"
       ],
       "architecture": [
-        "RFID tag",
+        "RFID + Start / Checkout inputs",
         "STM32 item & billing logic",
-        "LCD / buzzer feedback",
-        "Physical checkout control"
+        "LCD / buzzer feedback"
       ],
       "implementation": [
         [
@@ -253,7 +291,20 @@
       "next": "Implement and calibrate weight checks, then test tag handling, removal and hardware fault conditions.",
       "repository": "https://github.com/Ajey95/TrolleyMakers",
       "source": "https://github.com/Ajey95/TrolleyMakers/blob/c0fdfd3d2876dc0e38e6574e5a66ba1b88fc75ea/README.md",
-      "revision": "c0fdfd3d2876dc0e38e6574e5a66ba1b88fc75ea"
+      "revision": "c0fdfd3d2876dc0e38e6574e5a66ba1b88fc75ea",
+      "goal": "Demonstrate local item detection and billing feedback using inexpensive embedded components.",
+      "users": "The project team and evaluators exploring an offline smart-cart prototype.",
+      "tradeoffs": [
+        [
+          "Offline simplicity vs product coverage",
+          "Local item IDs avoid a network dependency but do not establish a production inventory, payments or commercial checkout system."
+        ],
+        [
+          "Tag detection vs physical verification",
+          "An RFID read identifies a tag. Planned weight checks are a separate sensing and calibration problem, not an already implemented guarantee."
+        ]
+      ],
+      "lessons": "A physical interface needs clear states and immediate feedback. Adding a new sensor also adds calibration, fault handling and test cases."
     },
     {
       "id": "biogym",
@@ -294,7 +345,20 @@
       "next": "Build one minimal reproducible episode and its evaluator before extending the proposed environment.",
       "repository": "https://github.com/Ajey95/biogym-arena",
       "source": "https://github.com/Ajey95/biogym-arena/blob/1190dbf73f0df211ab9f21e9cc30d21c86a31549/README.md",
-      "revision": "1190dbf73f0df211ab9f21e9cc30d21c86a31549"
+      "revision": "1190dbf73f0df211ab9f21e9cc30d21c86a31549",
+      "goal": "Define a future environment for evidence-grounded biomedical tool-use episodes and evaluation.",
+      "users": "Prospective agent researchers and evaluators; the environment has not been implemented.",
+      "tradeoffs": [
+        [
+          "Broad proposal vs minimal evidence",
+          "Many task families are possible, but a single reproducible episode and evaluator are needed before claims about training or agent performance."
+        ],
+        [
+          "Plausible answers vs grounded evaluation",
+          "The proposal aims to evaluate evidence and tool use, rather than treat fluent text as proof of a correct workflow."
+        ]
+      ],
+      "lessons": "Evaluation criteria should be defined before performance claims. A planning document establishes an idea, not a running benchmark."
     }
   ],
   "checkedOn": "28 November 2026"

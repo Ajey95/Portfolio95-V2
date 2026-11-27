@@ -1,3 +1,5 @@
+import { projectInsights } from './projectInsights.js';
+
 export const checkedOn = '28 November 2026';
 const repo = (name, revision) => ({
   repository: `https://github.com/Ajey95/${name}`,
@@ -64,7 +66,7 @@ export const projects = [
     problem: 'A small embedded checkout prototype needs immediate item feedback without depending on a network connection.',
     role: 'Four-person team project. The public repository names the team but does not specify the individual implementation split.',
     stack: ['C', 'STM32', 'HAL', 'RFID / SPI', 'I²C LCD', 'Keil'],
-    architecture: ['RFID tag', 'STM32 item & billing logic', 'LCD / buzzer feedback', 'Physical checkout control'],
+    architecture: ['RFID + Start / Checkout inputs', 'STM32 item & billing logic', 'LCD / buzzer feedback'],
     implementation: [
       ['Read physical items', 'An RC522 reader communicates with the STM32 over SPI.'],
       ['Keep the loop local', 'Local item identifiers and totals drive the LCD and buzzer feedback.'],
@@ -92,7 +94,7 @@ export const projects = [
     next: 'Build one minimal reproducible episode and its evaluator before extending the proposed environment.',
     ...repo('biogym-arena', '1190dbf73f0df211ab9f21e9cc30d21c86a31549'),
   },
-];
+].map(project => ({ ...project, ...projectInsights[project.id] }));
 
 export const categories = ['All', ...new Set(projects.map(p => p.category))];
 export const findProject = id => projects.find(p => p.id === id);

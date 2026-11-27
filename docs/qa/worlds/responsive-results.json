@@ -1,0 +1,197 @@
+{
+  "desktop": [
+    {
+      "brokenImages": [],
+      "heading": "Growing up. Never growing out.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "toonverse"
+    },
+    {
+      "brokenImages": [],
+      "heading": "Big questions. Working code.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "ai-lab"
+    },
+    {
+      "brokenImages": [],
+      "heading": "Ideas, with a physical side.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "robotics"
+    },
+    {
+      "brokenImages": [],
+      "heading": "Good food. Better company.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "food"
+    },
+    {
+      "brokenImages": [],
+      "heading": "The things that keep me grounded.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "family"
+    },
+    {
+      "brokenImages": [],
+      "heading": "The work. The reasoning. The source.",
+      "scrollWidth": 1521,
+      "width": 1521,
+      "world": "projects"
+    }
+  ],
+  "narrow": [
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#f1e6cc",
+      "width": 305,
+      "world": "storybook"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#f5ecd4",
+      "width": 305,
+      "world": "toonverse"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#101e2a",
+      "width": 305,
+      "world": "ai-lab"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#263436",
+      "width": 305,
+      "world": "robotics"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#f5e7ce",
+      "width": 305,
+      "world": "food"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#f1eddc",
+      "width": 305,
+      "world": "family"
+    },
+    {
+      "broken": 0,
+      "scroll": 305,
+      "theme": "#efeadc",
+      "width": 305,
+      "world": "projects"
+    }
+  ],
+  "otherWidthsBeforeFinalStorybookPaletteCorrection": [
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#080a09",
+      "world": "storybook"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#f5ecd4",
+      "world": "toonverse"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#101e2a",
+      "world": "ai-lab"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#263436",
+      "world": "robotics"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#f5e7ce",
+      "world": "food"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#f1eddc",
+      "world": "family"
+    },
+    {
+      "client": 375,
+      "overflow": [],
+      "scroll": 375,
+      "theme": "#efeadc",
+      "world": "projects"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#080a09",
+      "world": "storybook"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#f5ecd4",
+      "world": "toonverse"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#101e2a",
+      "world": "ai-lab"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#263436",
+      "world": "robotics"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#f5e7ce",
+      "world": "food"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#f1eddc",
+      "world": "family"
+    },
+    {
+      "client": 753,
+      "overflow": [],
+      "scroll": 753,
+      "theme": "#efeadc",
+      "world": "projects"
+    }
+  ]
+}

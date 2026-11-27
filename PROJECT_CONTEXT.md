@@ -8,13 +8,13 @@ Build the supplied Ajey Multiverse PRD in a new repository. Source updated techn
 
 - Independent React/Vite site in Ajey95/Portfolio95-V2; existing Portfolio95 untouched during this build.
 - Professional default; shared project cases, filters, About/contact and generated profile PDF.
-- Creative: passive scroll-tuned sticky TV, native rotary dial, seven channels, readable dialogs, original SVG mascots, muted-by-default optional drum pad, motion pause and reduced-motion CSS.
-- Hash routing supports GitHub Pages refreshes. Lazy Creative import, local fonts, no backend or secrets.
+- Creative: passive scroll-tuned sticky TV, native rotary dial, seven channels with full themed interior pages, original illustrated scenes and SVG mascots, muted-by-default optional drum pad, motion pause and reduced-motion CSS.
+- Hash routing supports GitHub Pages refreshes. Lazy TV/world-page imports, local fonts, no backend or secrets.
 - Source register distinguishes proposals, prototypes and released tools. Maatla contribution includes AI assistance. No unverified metrics/credentials or private family details.
 
 ## Verification and hosting
 
-- Node 24 used locally. `npm test`: 10 passed. `npm run build`: passed.
+- Node 24 used locally. `npm test`: 19 passed. `npm run build`: passed.
 - In-app browser checks from 320px to 1536px, plus 844×390 landscape; see docs/QA.md.
 - Public URL: https://ajey95.github.io/Portfolio95-V2/
 - Direct TV URL: https://ajey95.github.io/Portfolio95-V2/#/creative/storybook
@@ -27,3 +27,10 @@ Edit `src/data/` first, update source pins, then regenerate PDF via scripts/expo
 ## Remaining optional work
 
 Physical-device Safari checks, owner-authored current resume/certificates, a custom domain, and future content additions. These do not block the current static site. Do not promote BioGym or robot drumming plans to completed work without new evidence.
+
+
+## Full channel interiors — 28 November 2026
+
+`src/worlds/WorldPage.jsx` owns shared world navigation and focus. `ChannelContent` selects one of seven dedicated world components. `/creative/:channel/read` now opens a full page with normal scroll, rather than a modal. Previous/next worlds and teleport remain within Multiverse Mode. The TV route remains unchanged. The same five shared case studies now include goal/users, trade-offs and source-derived engineering lessons. Hardware inputs were corrected to feed STM32 before LCD/buzzer output.
+
+Nine original generated assets and seven concept references are in the repo. Native HTML supplies all content/actions/diagrams. World palettes are explicitly scoped on the root; Storybook must have an explicit palette to outrank the base dark creative theme. Long memory-card titles wrap within 320px layouts. Current channel QA and intentional adaptations: docs/CHANNEL-IMPLEMENTATION.md. Browser screenshots: docs/qa/worlds. No physical Safari or throttled mobile performance measurement has been claimed.
