@@ -14,11 +14,18 @@
 /* Narrow screens retain the primary navigation and comfortably sized tuning targets. */
 .tuning-actions>.text-button{min-width:44px;justify-content:center}
 .tv-title-short{display:none}
+.tv-set{max-width:calc((100vw - 48px) * 1.3)}
+[data-mode=creative] main{overflow:clip}
+@media(min-width:1101px){
+  .tv-set{width:min(1280px,calc((100svh - var(--header-height) - 100px) * 1.5))}
+  .tv-screen h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(36px,4vw,61px);line-height:1.04}
+}
 @media(max-width:760px){
   [data-mode=professional] .site-header{height:auto;min-height:110px;flex-wrap:wrap;gap:0;padding-top:14px}
   [data-mode=professional] .primary-nav{display:flex;order:3;width:100%;justify-content:center;gap:40px;margin:0}
   [data-mode=professional] .primary-nav a{padding-block:13px;font-size:12px;min-height:44px}
   .tv-set{width:129%;max-width:800px}
+  .detail-title h1{font-size:clamp(42px,13vw,58px);overflow-wrap:anywhere}
   .tuning-actions{gap:5px!important}
   .tv-caption>div{gap:10px}
   .channel-dots button{width:44px;min-width:44px}
