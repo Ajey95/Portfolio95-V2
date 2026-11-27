@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoonStar, KeyRound, Compass, Heart, BookOpen, Feather } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles, KeyRound, Compass, Heart, BookOpen, Feather } from 'lucide-react';
 import { readingChapters } from '../data/worlds';
 import { profile } from '../data/profile';
 import { WorldHero, Ambient, artPath } from './WorldShared';
 
-const chapterIcons = { moon: MoonStar, key: KeyRound, compass: Compass, heart: Heart, book: BookOpen, feather: Feather };
+const chapterIcons = { sparkles: Sparkles, key: KeyRound, compass: Compass, heart: Heart, book: BookOpen, feather: Feather };
 export default function StorybookWorld() {
   const [page, setPage] = useState(0);
   const chapter = readingChapters[page];
   const Icon = chapterIcons[chapter.symbol];
   return <div className="storybook-world">
-    <WorldHero name="Storybook Realm" title="Some worlds start with a page." intro="Fantasy, thrillers, adventure, romance—and the comfort of old books. Telugu is part of the way I see the world." art="storybook-room"/>
+    <WorldHero name="Storybook Realm" title="Some worlds start with a page." intro="Fantasy, thrillers, adventure, romance—and the comfort of old books. Telugu is part of the way I see the world." art="storybook-room-v2"/>
     <div className="realm-width reading-room"><Ambient type="dust"/>
       <div className="shelf-heading"><span>Pick a book. Find a little of me.</span><small>Six chapters of curiosity</small></div>
       <div className="book-shelf" aria-label="Reading interests">{readingChapters.map((book, index) => {

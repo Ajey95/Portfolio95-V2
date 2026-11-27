@@ -10,8 +10,14 @@ export default function Creative({ route, navigate, paused }) {
   const track = useRef(null); const stage = useRef(null); const dial = useRef(null);
   const current = useRef(initial); const nav = useRef(navigate); const reading = useRef(route.read);
   const tuningTimer = useRef(null); const screenAction = useRef(null);
-  nav.current = navigate; reading.current = route.read;
+  nav.current = navigate;
   const channel = channels[index];
+
+  const explore = () => {
+    // Ignore queued scroll frames while the lazy world page is opening.
+    reading.current = true;
+    navigate({ mode: 'creative', page: channel.id, read: true }, { scroll: false });
+  };
 
   const trackRange = useCallback(() => {
     if (!track.current || !stage.current) return { start: 0, range: 1 };
@@ -75,7 +81,7 @@ export default function Creative({ route, navigate, paused }) {
             <div className="screen-copy" key={channel.id}>
               <p className="channel-label">{String(index + 1).padStart(2, '0')} / {channel.name}</p>
               <h1><span className="tv-title-full">{channel.title}</span><span className="tv-title-short">{['A world in every page.', 'Never growing out.', 'Big ideas. Working code.', 'Ideas, in motion.', 'Food & good company.', 'What grounds me.', 'The work. The why.'][index]}</span></h1><p className="screen-subtitle">{channel.subtitle}</p>
-              <button ref={screenAction} className="screen-button" onClick={() => navigate({ mode: 'creative', page: channel.id, read: true }, { scroll: false })}>Explore this world <ArrowRight aria-hidden="true"/></button>
+              <button ref={screenAction} className="screen-button" onClick={explore}>Explore this world <ArrowRight aria-hidden="true"/></button>
             </div>
             <Mascot kind={channel.mascot}/><div className="scanlines" aria-hidden="true"/><div className="tuning-static" aria-hidden="true"/>
           </div>
@@ -84,7 +90,7 @@ export default function Creative({ route, navigate, paused }) {
             <button className="tuning-knob" aria-label={`Tune next channel. Current channel: ${channel.name}`} onClick={() => tune(index + 1)} onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); tune(index + (e.key === 'ArrowRight' ? 1 : -1)); } }}><span/></button>
           </div>
         </div>
-        <div className="tv-bottom"><button className="landscape-explore screen-button" onClick={() => navigate({ mode: 'creative', page: channel.id, read: true }, { scroll: false })}>Explore {channel.name} <ArrowRight size={16}/></button><p className="tuning-hint"><ChevronDown size={15}/> Scroll to tune the next channel</p>
+        <div className="tv-bottom"><button className="landscape-explore screen-button" onClick={explore}>Explore {channel.name} <ArrowRight size={16}/></button><p className="tuning-hint"><ChevronDown size={15}/> Scroll to tune the next channel</p>
           <nav className="channel-dots" aria-label="TV channels">{channels.map((c, i) => <button key={c.id} title={c.name} aria-label={`Channel ${i + 1}: ${c.name}`} aria-current={index === i ? 'step' : undefined} onClick={() => tune(i)}>{String(i + 1).padStart(2, '0')}</button>)}</nav>
           <div className="tv-caption"><div><span className="channel-caption-name">{channel.name}</span><span className="channel-count">{String(index + 1).padStart(2, '0')} / 07</span></div><div className="tuning-actions"><button className="text-button" onClick={() => tune(index - 1)} aria-label="Previous channel"><ArrowLeft size={18}/></button><button className="text-button surprise" onClick={() => tune(channels.findIndex(c => c.id === randomOtherChannel(channel.id)))}><Shuffle size={15}/> Surprise me</button><button className="text-button" onClick={() => tune(index + 1)} aria-label="Next channel"><ArrowRight size={18}/></button></div></div>
         </div>

@@ -8,7 +8,7 @@ export default function AILabWorld({ navigate }) {
   const labProjects = projects.filter(p => p.featured);
   const [selected, setSelected] = useState(labProjects[0].id);
   const p = labProjects.find(item => item.id === selected);
-  return <div className="lab-world"><WorldHero name="AI Explorer Lab" title="Big questions. Working code." intro="Tools, language, and the evidence behind an answer." art="lab-room"><ul className="lab-principles"><li><Code2/>Typed tools</li><li><ShieldCheck/>Human approval</li><li><FileCheck2/>Reproducible evidence</li></ul></WorldHero>
+  return <div className="lab-world"><WorldHero name="AI Explorer Lab" title="Big questions. Working code." intro="Tools, language, and the evidence behind an answer." art="lab-room-v2"><ul className="lab-principles"><li><Code2/>Typed tools</li><li><ShieldCheck/>Human approval</li><li><FileCheck2/>Reproducible evidence</li></ul></WorldHero>
     <div className="realm-width lab-workspace"><Ambient type="circuits"/>
       <div className="lab-selector" aria-label="Select lab project">{labProjects.map(project => <button key={project.id} aria-pressed={selected === project.id} aria-controls="lab-project" onClick={() => setSelected(project.id)}>{project.title}</button>)}</div>
       <article className="lab-project" id="lab-project"><header className="lab-project-title"><div><span className="terminal-label">PROJECT / {p.id.toUpperCase()}</span><h2>{p.title}</h2></div><span className="project-state">{p.status}</span></header><p className="lab-summary">{p.summary}</p>
