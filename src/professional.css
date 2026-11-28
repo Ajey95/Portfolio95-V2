@@ -82,7 +82,8 @@
 [data-mode=professional] .detail-title{border-bottom-color:#bdc6b8}
 [data-mode=professional] .detail-title h1{color:#254b40}
 [data-mode=professional] .architecture li{border-radius:8px;background:#ece8d9;border-color:#d8c9a7}
-[data-mode=professional] .evaluation{border-radius:13px;background:#e0e7d7}
+/* Keep foreground paired with the light professional panel; the shared panel uses cream text. */
+[data-mode=professional] .evaluation{border-radius:13px;background:#e0e7d7;color:#254b40}
 
 @media(min-width:1600px){.professional-content .hero{min-height:700px}}
 @media(max-width:1100px){
