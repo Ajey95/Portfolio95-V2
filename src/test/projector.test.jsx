@@ -29,24 +29,76 @@ describe('projector journeys',()=>{
   it('wraps channels, supports number keys and does not intercept typing in project search',()=>{
     render(<Cinema/>);
     fireEvent.click(screen.getByRole('button',{name:'Previous channel'}));
-    expect(screen.getByRole('button',{name:'Project files'})).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Project files'}));
     const search=screen.getByRole('searchbox',{name:'Search projects'});
     fireEvent.keyDown(search,{key:'2'});
-    expect(screen.getByRole('region',{name:'Projects HQ workspace'})).toBeTruthy();
+    expect(screen.getByRole('searchbox',{name:'Search projects'})).toBe(search);
     fireEvent.keyDown(window,{key:'5'});
-    expect(screen.getByRole('button',{name:'Favourites menu'})).toBeTruthy();
-    expect(screen.queryByRole('region',{name:'Projects HQ workspace'})).toBeNull();
+    expect(screen.getByRole('button',{name:'Chicken biryani'})).toBeTruthy();
+    expect(screen.queryByRole('searchbox',{name:'Search projects'})).toBeNull();
   });
-  it('opens scene content, closes with Escape and returns focus to the object',()=>{
-    render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
-    const menu=screen.getByRole('button',{name:'Favourites menu'});
-    fireEvent.click(menu);
+  it('changes food and light directly in the scene without opening a workspace',()=>{
+    const {container}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
     expect(screen.getByRole('heading',{name:'Chicken biryani'})).toBeTruthy();
-    expect(document.activeElement).toBe(screen.getByRole('button',{name:'Return to the scene'}));
+    fireEvent.click(screen.getByRole('button',{name:'Kaju katli'}));
+    expect(screen.getByRole('heading',{name:'Kaju katli'})).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Kaju katli'}).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button',{name:'Switch to evening light'}));
+    expect(container.querySelector('.room-evening')).toBeTruthy();
+    expect(container.querySelector('.world-sheet')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
     fireEvent.keyDown(window,{key:'Escape'});
-    expect(screen.queryByRole('region',{name:'Food workspace'})).toBeNull();
-    expect(document.activeElement).toBe(menu);
+    expect(screen.getByRole('navigation',{name:'Projector channels'})).toBeTruthy();
+  });
+  it('reveals research on the lab wall and keeps project notes reachable',()=>{
+    render(<Cinema initial={{mode:'creative',page:'ai-lab',read:true}}/>);
+    fireEvent.click(screen.getByRole('button',{name:'Maatla',exact:true}));
+    expect(screen.getByRole('link',{name:'Recorded demo'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Next note'}));
+    expect(screen.getByRole('heading',{name:'The problem'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Research books'}));
+    expect(screen.getByRole('button',{name:'Next research note'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Console'}));
+    expect(screen.getByRole('heading',{name:'Maatla'})).toBeTruthy();
+  });
+  it('opens physical archive files, pages through evidence and restores search results',()=>{
+    render(<Cinema initial={{mode:'creative',page:'projects',read:true}}/>);
+    const search=screen.getByRole('searchbox',{name:'Search projects'});
+    fireEvent.change(search,{target:{value:'Maatla'}});
+    expect(screen.queryByRole('button',{name:'Open ImmunoGraph file'})).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Open Maatla file'}));
+    expect(screen.getByRole('button',{name:'Previous note'}).disabled).toBe(true);
+    const next=screen.getByRole('button',{name:'Next note'});
+    let steps=0;
+    while(!next.disabled && steps<30){fireEvent.click(next);steps++;}
+    expect(steps).toBeGreaterThan(10);
+    expect(next.disabled).toBe(true);
+    expect(screen.getByRole('heading',{name:'Next direction'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Return file to desk'}));
+    expect(screen.getByRole('searchbox',{name:'Search projects'}).value).toBe('Maatla');
+    fireEvent.change(screen.getByRole('searchbox'),{target:{value:'not-a-real-project'}});
+    fireEvent.click(screen.getByRole('button',{name:'Clear search'}));
+    expect(screen.getByRole('button',{name:'Open TrolleyMakers file'})).toBeTruthy();
+  });
+  it('plays the garage pads and returns to the workbench in the same world',()=>{
+    render(<Cinema initial={{mode:'creative',page:'robotics',read:true}}/>);
+    fireEvent.click(screen.getByRole('button',{name:'Drum pads'}));
+    expect(screen.getByRole('button',{name:'Sound off'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Kick pad'}));
+    expect(screen.getByRole('button',{name:'Kick pad'}).className).toContain('hit');
+    fireEvent.click(screen.getByRole('button',{name:'Workbench'}));
+    expect(screen.getByRole('heading',{name:'TrolleyMakers'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Turn blueprint'}));
+    expect(screen.getByRole('heading',{name:'My contribution'})).toBeTruthy();
+  });
+  it('responds to Dolly, the wall portrait and the community doorway',()=>{
+    render(<Cinema initial={{mode:'creative',page:'family',read:true}}/>);
+    fireEvent.click(screen.getByRole('button',{name:'Say hello to Dolly'}));
+    expect(screen.getByText('A little love, right back to you.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Values on the wall'}));
+    expect(screen.getByRole('button',{name:'Another little reminder'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Community doorstep'}));
+    expect(screen.getByRole('link',{name:'Read the public profile'})).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
   it('opens deep-linked books directly and preserves the supplied cover',()=>{
     render(<Cinema initial={{mode:'creative',page:'storybook',read:true}}/>);

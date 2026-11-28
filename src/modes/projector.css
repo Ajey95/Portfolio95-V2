@@ -10,25 +10,10 @@
 .projection-start:hover{box-shadow:0 0 100px #e0a45142,inset 0 0 20px #e0a45122}
 .projection-exit{position:fixed;left:20px;top:max(18px,env(safe-area-inset-top));z-index:60;display:grid;place-items:center;width:44px;height:44px;border:1px solid #e8dbbb30;border-radius:50%;background:#101510b8;color:#fff1d4;backdrop-filter:blur(12px)}
 .projection-screen{position:relative;min-height:100dvh;margin:0;overflow:hidden;isolation:isolate;background:var(--paper)}
-.world-backdrop{position:fixed;inset:0;width:100%;height:100dvh;object-fit:cover;object-position:center;z-index:-1}
-.scene-objects{position:relative;min-height:100dvh}
-.scene-object{position:absolute;left:18%;top:46%;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:136px;padding:24px 30px;background:#10242be8;color:#c0f5e6;border:1px solid #b5f2d479;border-radius:14px;box-shadow:0 15px 45px #00191c4d,inset 0 0 35px #91dcc712;backdrop-filter:blur(12px);cursor:pointer;transform:rotate(-3deg);transition:transform .25s,box-shadow .25s;font:13px 'IBM Plex Mono',monospace}
-.scene-object:hover{transform:rotate(0) translateY(-6px);box-shadow:0 15px 50px #00191c77,inset 0 0 35px #91dcc729}
-.scene-object.object-1{left:36%;top:68%;transform:rotate(4deg)}
-.scene-object i{position:absolute;width:7px;height:7px;border-radius:50%;right:12px;top:12px;background:currentColor;box-shadow:0 0 12px currentColor}
-.world-robotics .scene-object{background:#3d3732f0;color:#f0d0a3;border:2px solid #9e8769;border-radius:3px;box-shadow:4px 5px 0 #1e2421,0 15px 35px #0006}
-.world-food .scene-object{background:#f6e6c6f2;color:#6a3c26;border:1px solid #ad8860;border-radius:2px;box-shadow:5px 5px 0 #e1c6a4,0 20px 35px #5a341939;font:22px Kalam,cursive;min-width:180px}
-.world-family .scene-object{background:#fff3d9f0;color:#475739;border:1px solid #a8b190;border-radius:5px;font:22px Kalam,cursive;box-shadow:0 15px 30px #29422526}
-.world-projects .scene-object{background:#d9c39bee;color:#3a493f;border:2px solid #94734c;border-radius:2px 20px 3px 3px;font:18px 'IBM Plex Mono',monospace;box-shadow:5px 6px 0 #9a7956,0 20px 40px #18362d36;min-width:240px;padding:35px}
-.scene-dust{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.scene-dust i{position:absolute;left:28%;top:30%;width:5px;height:5px;background:#fff9c6;border-radius:50%;opacity:.4;box-shadow:0 0 14px #fff9c6;animation:scene-float 10s ease-in-out infinite alternate}.scene-dust i:nth-child(2){left:67%;top:64%;animation-delay:-4s}.scene-dust i:nth-child(3){left:85%;top:25%;animation-delay:-8s}
-.world-sheet{position:fixed;inset:5vh max(5vw,24px);z-index:20;overflow:auto;overscroll-behavior:contain;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 30px 100px #0009;border:1px solid var(--line);scrollbar-color:var(--muted) transparent;padding:26px 0 80px;scroll-padding-top:70px}
-.world-sheet .realm-hero{display:none}.world-sheet .realm-width{width:calc(100% - 80px);max-width:1180px}.world-sheet .realm-section-title>span,.world-sheet .snack-note,.world-sheet .archive-legend{display:none}.world-sheet .lab-workspace,.world-sheet .garage-workspace,.world-sheet .cafe-space,.world-sheet .family-garden,.world-sheet .archive-workspace{padding-top:20px;margin-top:0}.world-sheet .realm-ambient{display:none}
-.sheet-close{position:sticky;top:0;float:right;margin:0 15px 0 0;z-index:10;width:44px;height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 20px #0002}
-.projection-casefile{min-height:100dvh;background:var(--paper);padding:65px 0 90px}.projection-casefile .detail{margin-top:0}.projection-casefile .detail h1{color:var(--ink)}
 .projection-shutter{position:fixed;inset:0;background:#080909;z-index:45;pointer-events:none;animation:projection-reveal .48s ease-out both}
 @keyframes projection-reveal{0%{clip-path:inset(0)}35%{clip-path:inset(45% 0)}100%{clip-path:inset(50% 0)}}
 @keyframes beam-breathe{to{opacity:.5}}
-@keyframes scene-float{to{transform:translate(22px,-45px);opacity:.15}}
+
 
 /* Tactile controls are HTML, including the LCD and all seven channel keys. */
 .remote-dock{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:70;color:#332a1c}
@@ -68,18 +53,17 @@
 @media(max-width:760px){
  .projector-machine{width:49vw;height:37vh;bottom:3%;left:-9%}.projection-start{left:35%;top:31%;width:72px;height:72px}
  .remote-dock{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}.physical-remote{width:205px;padding:18px 17px 15px;border-radius:34px}.remote-top{margin-bottom:12px}.remote-keypad{gap:12px 9px;margin:17px 0 14px}.remote-keypad b{width:45px}.remote-lcd{min-height:55px}.remote-toggle{height:46px}
- .projection-exit{left:14px;top:max(14px,env(safe-area-inset-top))}.world-backdrop{object-position:68% center}.world-food .world-backdrop,.world-family .world-backdrop{object-position:65% center}.scene-object{left:8%;top:62%;min-width:128px;padding:20px;font-size:12px}.scene-object.object-1{left:auto;right:9%;top:79%;font-size:12px}.world-food .scene-object,.world-family .scene-object{font-size:18px;min-width:145px}.world-projects .scene-object{left:15%;top:65%;min-width:205px}
- .world-sheet{inset:72px 10px 76px;border-radius:10px;padding:12px 0 30px}.world-sheet .realm-width{width:calc(100% - 32px)}.sheet-close{margin-right:7px}.world-sheet .lab-workspace,.world-sheet .garage-workspace,.world-sheet .cafe-space,.world-sheet .family-garden,.world-sheet .archive-workspace{padding-top:45px}.world-sheet .favourite-menu{grid-template-columns:1fr}.projection-casefile{padding-top:70px}
+ .projection-exit{left:14px;top:max(14px,env(safe-area-inset-top))}
  .direct-storybook .physical-library{padding:72px 12px 90px;align-items:flex-start}.direct-storybook .book-reader:has(.closed-folio){align-self:center}.direct-storybook .closed-folio{width:min(280px,70vw,52vh)}.direct-storybook .folio-toolbar button{font-size:10px;padding-inline:8px}.direct-storybook .folio-controls{gap:8px}
  .direct-toonverse .real-toonverse{padding:72px 0 85px}.direct-toonverse .toon-wall{width:calc(100% - 28px)}.direct-toonverse .toon-now-playing{grid-template-columns:1fr;gap:16px}.direct-toonverse .toon-crt-screen{height:40vh;min-height:230px}.direct-toonverse .toon-current-copy h2{font-size:32px;margin:0 0 5px}.direct-toonverse .toon-current-copy p{font-size:13px;margin-bottom:8px}.direct-toonverse .selected-genres{font-size:10px!important}.direct-toonverse .toon-filter{margin:18px 0 10px}.direct-toonverse .realm-filters{flex-wrap:nowrap;overflow:auto;padding-bottom:8px}.direct-toonverse .realm-filters button{flex-shrink:0}.direct-toonverse .memory-wall li{flex-basis:145px}.direct-toonverse .memory-ticket strong{font-size:17px}
 }
-@media(max-height:600px) and (min-width:600px){.physical-remote{transform:scale(.8);transform-origin:bottom right;margin-top:-70px;margin-left:-40px}.remote-dock{bottom:12px}.remote-toggle{margin-top:5px}.scene-object{top:43%}.scene-object.object-1{top:65%}.direct-storybook .closed-folio{width:42vh}}
+@media(max-height:600px) and (min-width:600px){.physical-remote{transform:scale(.8);transform-origin:bottom right;margin-top:-70px;margin-left:-40px}.remote-dock{bottom:12px}.remote-toggle{margin-top:5px}.direct-storybook .closed-folio{width:42vh}}
 @media(prefers-reduced-motion:reduce){.projector-shell *,.projector-shell *:before,.projector-shell *:after{animation:none!important;transition:none!important}.projection-shutter{display:none}}
 [data-paused=true] .projection-shutter{display:none}
 
-.direct-toonverse .toon-current-copy .selected-genres{color:#b9c9b7!important}.projector-shell .remote-lcd strong{font:13px "IBM Plex Mono",monospace}.world-sheet .favourite-dish>span{display:none}
+.direct-toonverse .toon-current-copy .selected-genres{color:#b9c9b7!important}.projector-shell .remote-lcd strong{font:13px "IBM Plex Mono",monospace}
 
-@media(max-width:760px){.world-family .world-backdrop,.world-robotics .world-backdrop,.world-projects .world-backdrop{object-position:right center}.world-ai-lab .world-backdrop{object-position:80% center}}
+
 
 .physical-remote{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9a27b transparent}.projector-idle .physical-remote{max-height:calc(100dvh - 44px)}
 @media(max-height:600px) and (min-width:600px){.physical-remote{transform:none;margin:0}.remote-dock{bottom:12px}}

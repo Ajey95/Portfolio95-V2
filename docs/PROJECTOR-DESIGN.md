@@ -1,27 +1,30 @@
 # Projector Multiverse
 
-## Approved direction
-The owner requested a new branch for a black projection screen and numbered handheld remote. Each channel fills the viewport with its own world, without the website header, footer, hero introductions or shared navigation. Professional mode remains unchanged. Existing personal content, project evidence, supplied book cover and drag-turn interaction are retained.
+## Current approved direction — 29 November 2026
+The owner requested a projected screen with a numbered remote, then explicitly rejected content opening in boxes. Scene objects now change native writing and interactions in the world itself. Professional mode remains unchanged. Work continues on `projector`; `latest`, `simple` and `main` are preserved.
 
-Branch: projector, based on latest commit 859034b. The older latest/simple/main branches remain intact.
+## Interaction model
+- Standby retains the film projector, warm beam and ivory remote. Number keys 1–7 tune channels except inside editable controls; Escape toggles the remote. Power, pause and Professional exit remain available.
+- AI Lab: the laptop console reveals project notes as unboxed cyan writing; the book stack reveals research notes. Project selection, all case-study leaves and source links remain accessible.
+- Robotics: the workbench reveals chalk diagrams, contribution notes and the explicitly labelled roadmap. The drum object reveals playable round pads in the same scene. Audio remains opt-in.
+- Food: actual biryani and kaju katli illustrations are clickable dishes on a wooden foreground table. Selection changes handwriting on the café wall. The lamp changes morning/evening light.
+- Family: Dolly responds with hearts and a greeting, the wall frame reveals values, and the doorway reveals community work. Handwriting stays on the illustrated wall.
+- Projects: physical folder-shaped objects reveal paginated writing directly over the archive's parchment surface. Search, all five projects, source/evidence/demo links and complete factual case-study content remain available. No modal or internally scrolling workspace exists.
+- Storybook retains the supplied Bala Bharatam cover, Telugu pages and corner-drag book engine. Toonverse retains the previously approved cartoons, memory cards and filters; the selected animation no longer has a second rounded screen frame.
+- On narrow screens scene art flows into a matching surface for readable content. Long content scrolls with the document, without nested scrolling panels.
 
-## Implementation choices
-- Keep React/Vite and existing hash routes. Non-read creative routes are standby; /read links open their world immediately. Project case studies remain accessible inside the creative projection.
-- A black standby scene, original generated film projector, warm beam and native power control. Native ivory remote with LCD, seven keys, previous/next, pause, hide and Professional exit.
-- The book sits on a full-screen desk. Toonverse projects animated content above a horizontal favourites shelf. Lab, garage, cafe, home and archive use their existing full-bleed illustrations, with themed object controls opening in-world workspaces. These panels retain actual reading content and evidence; only generic web framing is removed.
-- Remote closes on channel selection and remains available in a compact bottom control. Number keys 1-7 tune channels except while typing. Escape closes the current workspace or toggles the remote. Motion pause and reduced motion remain supported.
-- Viewport-filling, not browser Fullscreen API: no browser permission or fullscreen trap. Long content can scroll, and workspaces scroll internally. On narrow screens backgrounds focus on the actual robot/dog/archive objects.
+## Projected-screen treatment
+A near-black surround, softly glowing edges, subtle static film grain, warm light falloff and a vignette cover the continuous scene. Decorative optics are pointer-events:none and aria-hidden. No flashing grain or continuous flicker is introduced. Existing transition/pause/reduced-motion support remains.
 
-## Visual specification
-Concept: generated_images/01a21890-3859-7942-bf57-dbe4afc69176/exec-320be048-e819-435e-bc91-c6470f52a3a4.png (local concept only).
-Production projector: public/art/projector/projector.png, generated with ImageGen on 28 November 2026, transparent original. No real equipment ownership is implied.
+## Implementation
+`src/modes/Projector.jsx` owns projection/remote state. `src/worlds/InhabitedWorld.jsx` owns the five object-driven interiors; `inhabited.css` supplies scene-surface styling. Removed the old panel rendering, focus-lock and dead workspace CSS. All content and controls are native HTML. Existing project facts and evidence links come from the shared data modules. No new dependencies or production image assets were added.
 
-Tokens: near-black #080909 screen; warm ivory #f4e7ca remote; olive #343d1d LCD; red #81251d power; existing per-world palettes. DM Sans for controls, IBM Plex Mono for display/technical objects, Kalam for cafe/home paper objects. Lucide icons. Every control and label is native HTML, not a screenshot.
+## Visual fidelity review
+New concept reference (local only): generated_images/01a21890-3859-7942-bf57-dbe4afc69176/exec-3cafb0ea-6bef-4f66-a83a-a352bc69c63d.png. Compared concept and rendered lab with view_image: retained dark surround, soft projected edges, cyan unboxed writing, object hotspots, robot/desk composition and a discreet remote. Intentional adaptations: reuse the approved moon-free lab art and original illustration palettes, native paginated factual text instead of concept copy, accessible captions/controls, and a narrower projection border for readable phone layouts. No factual claims were copied from the concept image.
 
-Intentional adaptations from the idle concept: standby LCD says STANDBY until powered on; a close control and discreet Professional exit are added for usability; transparent projector asset differs in reel arrangement. Existing approved channel illustrations supply the seven world art directions. No extra marketing text added.
+Visual fixes from browser review: café heading moved off the painted window onto clear plaster; food labels explicitly retain cream contrast over the dark wooden table. Dish sizing was rechecked after the contrast fix.
 
 ## Verification
-33 Vitest tests cover prior channel behavior plus standby, remote toggle, channel wrapping, keyboard shortcuts, text-input isolation, scene close/focus restoration, direct book links, case study exit and Professional shell restoration. Browser checks and deployed evidence are recorded in the workspace deployment log. Visual review checks composition, ivory/olive palette, native controls, icon treatment, projector transparency, copy removal, phone crops and readable in-world panels. Physical Safari and hardware-device tests are not claimed.
+37 Vitest tests pass, including direct object interactions, lab notes, archive search/page boundaries/return state, garage pads, Dolly/values/community, remote/keyboard/input isolation, book cover and Professional shell restoration. Production build passes.
 
-### Visual fidelity ledger
-Compared the generated concept and Browser/IAB screenshot with view_image at 1536x1024. The black full-viewport composition, warm power ring, bottom-left transparent projector, ivory tactile remote/olive LCD, seven native numbered buttons and absence of site chrome are retained. Native remote labels were enlarged for legibility. Fixed beam origin alignment and mobile scene crops. Intentional differences: STANDBY display, added hide/exit controls, different separately generated projector silhouette, responsive remote dimensions. All seven worlds keep their established palettes and artwork; their website hero introductions are absent. No remaining clipped controls or horizontal page overflow observed at the checked sizes, including 844x390 landscape.
+Browser checks: all seven channels; five new interiors at 1280x720 and 320x568, additional 390x844 screenshots, café at 768x1024, book opening/page controls, cartoon filtering/selection, pause, and Professional exit. Layout audit found zero horizontal overflow, missing local images or floating panels; decorative optics did not intercept input. No app console errors were observed. Screenshots and machine-readable checks live outside the repo in `work/projector-qa/inhabited-*`. Physical Safari and external-media service uptime are not claimed.
