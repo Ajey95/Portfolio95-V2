@@ -1,0 +1,15 @@
+Projector ambience
+
+Recording: WWS Super8MovieProjector8211Projection
+Sound recordist: Gaelle Courtois / La Fonderie, Brussels
+Author: Work With Sounds / La Fonderie
+Recorded: 23 November 2014
+Machine: Sankyo Sound 502 Super 8 film projector
+Source: https://commons.wikimedia.org/wiki/File:WWS_Super8MovieProjector8211Projection.ogg
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptation for this website: excerpt at 12-28 seconds, converted to mono MP3
+at 44.1 kHz / 96 kbps, 65 Hz high-pass filtering, peak limiting and 60 ms
+edge fades. Playback loops at reduced volume, with a short volume rise
+during a channel transition. No endorsement by the original creator is implied.

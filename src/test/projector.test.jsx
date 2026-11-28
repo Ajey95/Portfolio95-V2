@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import Projector from '../modes/Projector';
 import App from '../App';
+import { FILM_CHANGE_MS, FILM_SWAP_MS } from '../components/useFilmChange';
 
 function Cinema({ initial={mode:'creative',page:'storybook'} }) {
   const [route,setRoute]=useState(initial),[paused,setPaused]=useState(false);
   return <Projector route={route} navigate={setRoute} paused={paused} setPaused={setPaused}/>;
 }
-afterEach(()=>{vi.restoreAllMocks();window.history.replaceState({},'', '/');delete document.documentElement.dataset.paused;});
+beforeEach(()=>{vi.spyOn(HTMLMediaElement.prototype,'play').mockResolvedValue();vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{});});
+afterEach(async()=>{cleanup();await act(async()=>{});vi.restoreAllMocks();vi.useRealTimers();vi.unstubAllGlobals();localStorage.removeItem('ajey-projector-muted');window.history.replaceState({},'', '/');delete document.documentElement.dataset.paused;});
 
 describe('projector journeys',()=>{
   it('starts in standby, tunes a number and reopens the remote without leaving the world',()=>{
+    vi.useFakeTimers();
     const {container}=render(<Cinema/>);
     expect(screen.getByText('Projector standby')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Channel 3: AI Lab'}));
+    act(()=>vi.advanceTimersByTime(FILM_CHANGE_MS));
     expect(screen.getByRole('button',{name:'Console'})).toBeTruthy();
     expect(container.querySelector('.cinema-projector')).toBeTruthy();
     expect(screen.queryByRole('navigation',{name:'Projector channels'})).toBeNull();
@@ -28,14 +32,67 @@ describe('projector journeys',()=>{
     expect(screen.getByRole('button',{name:'Open channel remote'})).toBeTruthy();
   });
   it('wraps channels, supports number keys and does not intercept typing in project search',()=>{
+    vi.useFakeTimers();
     render(<Cinema/>);
     fireEvent.click(screen.getByRole('button',{name:'Previous channel'}));
+    act(()=>vi.advanceTimersByTime(FILM_CHANGE_MS));
     const search=screen.getByRole('searchbox',{name:'Search projects'});
     fireEvent.keyDown(search,{key:'2'});
     expect(screen.getByRole('searchbox',{name:'Search projects'})).toBe(search);
     fireEvent.keyDown(window,{key:'5'});
+    act(()=>vi.advanceTimersByTime(FILM_CHANGE_MS));
     expect(screen.getByRole('button',{name:'Chicken biryani'})).toBeTruthy();
     expect(screen.queryByRole('searchbox',{name:'Search projects'})).toBeNull();
+  });
+  it('keeps the old world under the shutter, swaps at the covered gate and settles the latest rapid selection',()=>{
+    vi.useFakeTimers();
+    const {container,unmount}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
+    fireEvent.keyDown(window,{key:'3'});
+    expect(container.querySelector('.film-change')).toBeTruthy();
+    expect(container.querySelector('.projection-screen').className).toContain('world-food');
+    act(()=>vi.advanceTimersByTime(FILM_SWAP_MS-1));
+    expect(container.querySelector('.projection-screen').className).toContain('world-food');
+    fireEvent.keyDown(window,{key:'6'});
+    act(()=>vi.advanceTimersByTime(FILM_SWAP_MS));
+    expect(container.querySelector('.projection-screen').className).toContain('world-family');
+    expect(container.querySelector('.projection-screen').hasAttribute('inert')).toBe(true);
+    act(()=>vi.advanceTimersByTime(FILM_CHANGE_MS-FILM_SWAP_MS));
+    expect(container.querySelector('.film-change')).toBeNull();
+    expect(container.querySelector('.projection-screen').hasAttribute('inert')).toBe(false);
+    unmount();expect(vi.getTimerCount()).toBe(0);
+  });
+  it('settles immediately when motion is paused halfway through a change',()=>{
+    vi.useFakeTimers();
+    const {container}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
+    fireEvent.keyDown(window,{key:'3'});
+    fireEvent.click(screen.getByRole('button',{name:'Open channel remote'}));
+    fireEvent.click(screen.getByRole('button',{name:'Pause motion'}));
+    expect(container.querySelector('.film-change')).toBeNull();
+    expect(container.querySelector('.projection-screen').className).toContain('world-ai-lab');
+    act(()=>vi.advanceTimersByTime(2000));
+    expect(container.querySelector('.projection-screen').hasAttribute('inert')).toBe(false);
+  });
+  it('skips film movement for reduced motion',()=>{
+    vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()})));
+    const {container}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
+    fireEvent.keyDown(window,{key:'3'});
+    expect(container.querySelector('.film-change')).toBeNull();
+    expect(screen.getByRole('button',{name:'Console'})).toBeTruthy();
+  });
+  it('cancels a pending swap when powered off and clears the shutter when hidden',()=>{
+    vi.useFakeTimers();
+    const {container}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
+    fireEvent.keyDown(window,{key:'3'});
+    fireEvent.click(screen.getByRole('button',{name:'Open channel remote'}));
+    fireEvent.click(screen.getByRole('button',{name:'Turn projector off'}));
+    act(()=>vi.advanceTimersByTime(2000));
+    expect(container.querySelector('.film-change')).toBeNull();
+    expect(screen.getByText('Projector standby')).toBeTruthy();
+    fireEvent.keyDown(window,{key:'6'});
+    vi.spyOn(document,'hidden','get').mockReturnValue(true);
+    fireEvent(document,new Event('visibilitychange'));
+    expect(container.querySelector('.film-change')).toBeNull();
+    expect(container.querySelector('.projection-screen').className).toContain('world-family');
   });
   it('changes food and light directly in the scene without opening a workspace',()=>{
     const {container}=render(<Cinema initial={{mode:'creative',page:'food',read:true}}/>);
