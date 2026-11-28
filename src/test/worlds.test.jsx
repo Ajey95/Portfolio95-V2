@@ -13,16 +13,23 @@ function world(id, navigate = vi.fn()) {
 }
 
 describe('complete channel journeys', () => {
-  it('selects a book and turns pages with bounded accessible controls', async () => {
-    const user = userEvent.setup(); world('storybook');
+  it('opens one bound book, turns spreads and respects the first and last pages', async () => {
+    const user = userEvent.setup(); document.documentElement.dataset.paused='true'; world('storybook');
+    await user.click(screen.getByRole('button', {name:'Open the book'}));
     expect(screen.getByRole('button', {name:'Previous page'}).disabled).toBe(true);
-    await user.click(screen.getByRole('button', {name:/Telugu roots.*CHAPTER/}));
-    expect(screen.getByRole('status').textContent).toBe('Page 6 / 6');
+    expect(screen.getByRole('status').textContent).toBe('Pages 1–2 / 6');
+    await user.click(screen.getByRole('button', {name:'Next page'}));
+    expect(screen.getByRole('status').textContent).toBe('Pages 3–4 / 6');
+    await user.click(screen.getByRole('button', {name:'Next page'}));
     expect(screen.getByRole('button', {name:'Next page'}).disabled).toBe(true);
     expect(screen.getByRole('link', {name:/Telugu & community/}).getAttribute('href')).toMatch(/^https:/);
+    await user.click(screen.getByRole('button', {name:'English translation'}));
+    expect(screen.getByRole('heading', {name:'Telugu roots', exact:true})).toBeTruthy();
     await user.click(screen.getByRole('button', {name:'Previous page'}));
-    expect(screen.getByRole('heading', {name:'Old books', exact:true})).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toBe('Page 5 / 6');
+    expect(screen.getByRole('status').textContent).toBe('Pages 3–4 / 6');
+    await user.click(screen.getByRole('button', {name:'Close book'}));
+    expect(screen.getByRole('button', {name:'Open the book'})).toBeTruthy();
+    delete document.documentElement.dataset.paused;
   });
   it('opens the selected title note and keeps selection consistent with a filter', async () => {
     const user = userEvent.setup(); world('toonverse');
@@ -56,6 +63,8 @@ describe('complete channel journeys', () => {
   });
   it('changes the cafe atmosphere and its announced state', async () => {
     const user=userEvent.setup(); const {container}=world('food');
+    expect(screen.getByRole('heading',{name:'Chicken biryani'})).toBeTruthy();
+    expect(screen.getByRole('heading',{name:'Kaju katli'})).toBeTruthy();
     await user.click(screen.getByRole('button',{name:'Evening',exact:true}));
     expect(container.querySelector('.atmosphere-evening')).toBeTruthy();
     expect(screen.getByRole('status').textContent).toContain('Evening colours');
@@ -64,7 +73,7 @@ describe('complete channel journeys', () => {
   });
   it('greets without sound and exposes the public community source', async () => {
     const user=userEvent.setup(); world('family');
-    await user.click(screen.getByRole('button',{name:'Say hello to Paw Pal'}));
+    await user.click(screen.getByRole('button',{name:'Say hello to Dolly'}));
     expect(screen.getByRole('status').textContent).toContain('tail wag');
     await user.click(screen.getByText('Community work',{exact:true}));
     expect(screen.getByRole('link',{name:'Read the public profile'}).getAttribute('href')).toMatch(/^https:/);

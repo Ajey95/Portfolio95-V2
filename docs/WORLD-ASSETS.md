@@ -21,3 +21,9 @@ All nine assets are stored in `public/art/worlds/`. Transparent book alpha is pr
 Generated design-concept copy is not an evidence source. In particular, invented project descriptions, numerical results, and diagram details in concepts were replaced with pinned repository facts in the native UI.
 
 On 28 November 2026, ImageGen edited only the moons out of the Storybook and AI Lab backgrounds. The v2 filenames prevent browsers from showing cached original artwork. Native moon icons were replaced with sparkles and a desk lamp.
+
+## Latest assets and owner-directed franchise references
+
+Generated originals in public/art/book/: fantasy.webp, thriller.webp, adventure.webp, romance.webp, old-books.webp, telugu.webp, desk.webp, biryani.webp, katli.webp. Generated with ImageGen on 28 November 2026, then encoded to WebP. The book art is original monochrome cartoon ink work; Telugu is live HTML, not baked into images. The original PNG outputs remain in the local generated-images directory. The food images are illustrations, not photographs of a specific meal.
+
+Toonverse is an explicit owner override of the earlier original-mascot-only direction. src/data/toonMedia.js records every source page and provider rendition. Official accounts include Cartoon Network Asia/EMEA, Doraemon and Scooby-Doo; other GIPHY/Tenor entries are community uploads. Do not describe all media as official or owned by this portfolio. An on-page credits disclosure links each source. The character imagery is used as a personal favourites wall, with no endorsement claim. Two videos are embedded from POGO (Krish, Trish and Baltiboy) and aha (Bala Bharatham). The local roll-no21-still.webp is a single-frame rendition of the linked Tenor GIF, used to make motion pause actually stop the picture.

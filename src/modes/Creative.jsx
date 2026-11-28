@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft, Shuffle, ChevronDown } from 'lucide-react';
 import { channels, randomOtherChannel } from '../data/channels';
 import Mascot from '../components/Mascot';
+import ToonMedia from '../components/ToonMedia';
+import { toonMedia, homeStickers } from '../data/toonMedia';
+import '../worlds/toonverse.css';
 
 export default function Creative({ route, navigate, paused }) {
   const initial = Math.max(0, channels.findIndex(c => c.id === route.page));
@@ -76,6 +79,7 @@ export default function Creative({ route, navigate, paused }) {
     <div className={`tuning-track ${paused ? 'motion-paused' : ''}`} ref={track}>
       <section className="tv-stage" ref={stage} aria-label="Scroll to tune seven channels" style={{ '--channel-accent': channel.accent, '--screen-color': channel.screen }}>
         <div className="tv-set">
+          <div className="tv-fridge-stickers" aria-hidden="true">{homeStickers.map((i, position) => <span key={i} className={`tv-fridge-sticker sticker-position-${position}`}><ToonMedia media={toonMedia[i]} title=""/></span>)}</div>
           <img className="tv-cabinet" src={`${import.meta.env.BASE_URL}art/retro-tv.png`} alt="" width="1536" height="1024" fetchPriority="high"/>
           <div className={`tv-screen ${tuning && !paused ? 'is-tuning' : ''}`}>
             <div className="screen-copy" key={channel.id}>

@@ -73,7 +73,7 @@ describe('visitor workflows', () => {
     const user = userEvent.setup();
     render(<ChannelContent channel={channels.find(c => c.id === 'toonverse')} navigate={() => {}}/>);
     await user.click(screen.getByRole('button', { name: 'Anime', exact: true }));
-    const list = screen.getByRole('list');
+    const list = screen.getByRole('list', { name: 'Animation favourites' });
     expect(within(list).getAllByRole('listitem')).toHaveLength(4);
     expect(within(list).queryByText('Popeye')).toBeNull();
   });

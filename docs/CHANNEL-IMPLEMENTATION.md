@@ -60,3 +60,14 @@ Above-the-fold copy review: world names and principal headings match the copy in
 Core browser paths passed: choose genre book → turn pages → return TV → reopen → refresh; filter Toonverse → choose title note; select a lab project → source-linked case study → switch mode preserving project → browser Back; open workshop notes → keyboard/click pad muted → enable synthesized sound → mute; morning/evening; community note → dog greeting; project tool search → empty state → reset. Motion pause was verified with computed animation name `none`.
 
 Automated validation: 19 tests in 2 files passed. Production build passed. These are portfolio behavior/data tests; they do not rerun or validate the upstream projects' scientific, voice or hardware performance. No material functional gap remains in the seven required channel interiors. Optional owner-authored favourite lists, Telugu quotes, family photos and certificates remain intentionally absent as required by the PRD's provenance/privacy rules.
+
+## Owner override and latest implementation — 28 November 2026
+
+The current owner instructions supersede the older matrix above in three places:
+- Storybook: one physical-style book, not six books on a shelf. Six illustrated Telugu pages, facing spreads on desktop, one leaf on phones; page turns, keyboard, swipe and translation controls.
+- Toonverse: real cartoon media sourced from the internet is explicitly requested. Keep the approved CRT, memory cards and home-TV stickers. The subsequent paper-cut-only redesign was withdrawn. All 20 favourites remain; each has a media source and selectable note, with genre filtering. Rare titles use official POGO/aha video embeds on explicit click.
+- Food/family: the owner supplied chicken biryani, kaju katli, and Dolly, a golden-brown retriever. These are now included without inventing other personal details.
+
+AI/Robotics/Projects retain the existing PRD implementations: source-backed project architecture and lessons, actual RFID/controller/output flow, roadmap distinguishing prototype from future robot drummer, muted opt-in rhythm bench, and five full shared case studies. The AI Lab also exposes the recorded Maatla demo.
+
+Current checks: 24 tests; desktop and 320px world checks; six mobile book pages; proper disabled boundaries and pause-mid-turn recovery; Toonverse filters/select/pause; food atmosphere; Dolly greeting; TV Explore after stickers. Physical iOS/Safari and slow-network performance are not measured. External GIF/video availability depends on providers.
