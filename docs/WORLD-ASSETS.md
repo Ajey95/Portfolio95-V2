@@ -31,3 +31,7 @@ Toonverse is an explicit owner override of the earlier original-mascot-only dire
 The active Storybook cover is now public/art/book/bala-bharatam-cover.png, the exact 250x333 image supplied by the owner on 28 November 2026. It depicts the Bala Bharatam Telugu children's magazine. It is not original generated artwork and is used only as the requested cover; the inside pages are the portfolio's six personal-interest illustrations and text.
 
 Projector branch adds public/art/projector/projector.png, an original transparent film-projector illustration generated with ImageGen on 28 November 2026. The remote is native styled HTML; existing channel backgrounds are reused full-screen. No artwork was added to Professional mode.
+
+
+## 29 November 2026 — Projector living room
+Original ImageGen landscape/portrait room backgrounds are in public/art/projector/toon-living-room.png and toon-living-room-portrait.png. They contain empty TV glass; actual external cartoon media is rendered natively. The existing film-projector asset is retained and visible beside every projected channel. Full prompts and cartoon-source provenance: docs/TOON-LOUNGE-ASSETS.md.

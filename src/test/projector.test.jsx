@@ -12,10 +12,11 @@ afterEach(()=>{vi.restoreAllMocks();window.history.replaceState({},'', '/');dele
 
 describe('projector journeys',()=>{
   it('starts in standby, tunes a number and reopens the remote without leaving the world',()=>{
-    render(<Cinema/>);
+    const {container}=render(<Cinema/>);
     expect(screen.getByText('Projector standby')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Channel 3: AI Lab'}));
     expect(screen.getByRole('button',{name:'Console'})).toBeTruthy();
+    expect(container.querySelector('.cinema-projector')).toBeTruthy();
     expect(screen.queryByRole('navigation',{name:'Projector channels'})).toBeNull();
     fireEvent.click(screen.getByRole('button',{name:'Open channel remote'}));
     expect(screen.getByRole('button',{name:'Channel 3: AI Lab'}).getAttribute('aria-pressed')).toBe('true');

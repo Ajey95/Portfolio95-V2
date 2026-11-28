@@ -100,14 +100,14 @@ export const toonMedia = [
     "provider": "GIPHY"
   },
   {
-    "source": "https://giphy.com/stickers/CartoonNetworkAsia-tom-and-jerry-cat-tomnjerry-NqYpeCjGW4KEGE7Qir",
-    "title": "Happy Tom And Jerry Sticker by Cartoon Network Asia - Find & Share on GIPHY",
-    "animated": "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGFuaWJ2aXU0emp0bmluaThkeGNjM3h2dWZsdWs2bzU0d29pbHp6MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/NqYpeCjGW4KEGE7Qir/giphy.webp",
-    "still": "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGFuaWJ2aXU0emp0bmluaThkeGNjM3h2dWZsdWs2bzU0d29pbHp6MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/NqYpeCjGW4KEGE7Qir/giphy_s.gif",
-    "width": "374",
-    "height": "480",
-    "sticker": true,
-    "provider": "GIPHY"
+    "source": "https://giphy.com/gifs/TomAndJerry-tom-jerry-and-RxttGNeBvkn19zlgXc",
+    "title": "Tom and Jerry together — official Tom & Jerry animation",
+    "animated": "https://media0.giphy.com/media/RxttGNeBvkn19zlgXc/giphy.webp",
+    "still": "https://media0.giphy.com/media/RxttGNeBvkn19zlgXc/giphy_s.gif",
+    "width": "480",
+    "height": "270",
+    "sticker": false,
+    "provider": "Tom & Jerry on GIPHY"
   },
   {
     "source": "https://giphy.com/stickers/scoobydoo-shaggy-scooby-scoobtober-YVs58Er6WsryFONc8y",
