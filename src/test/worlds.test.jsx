@@ -22,9 +22,9 @@ describe('complete channel journeys', () => {
     expect(screen.getByRole('status').textContent).toBe('Pages 3–4 / 6');
     await user.click(screen.getByRole('button', {name:'Next page'}));
     expect(screen.getByRole('button', {name:'Next page'}).disabled).toBe(true);
-    expect(screen.getByRole('link', {name:/Telugu & community/}).getAttribute('href')).toMatch(/^https:/);
+    expect((await screen.findByRole('link', {name:/Telugu & community/})).getAttribute('href')).toMatch(/^https:/);
     await user.click(screen.getByRole('button', {name:'English translation'}));
-    expect(screen.getByRole('heading', {name:'Telugu roots', exact:true})).toBeTruthy();
+    expect(await screen.findByRole('heading', {name:'Telugu roots', exact:true})).toBeTruthy();
     await user.click(screen.getByRole('button', {name:'Previous page'}));
     expect(screen.getByRole('status').textContent).toBe('Pages 3–4 / 6');
     await user.click(screen.getByRole('button', {name:'Close book'}));

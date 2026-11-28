@@ -30,7 +30,6 @@ export const animationFavorites = [
   ['Popeye', 'Classic cartoons', ['Comedy', 'Action'], 'Bold shapes, expressive movement and classic cartoon timing.'],
   ['The Powerpuff Girls', 'Classic cartoons', ['Action', 'Comedy'], 'Big personalities and superhero stories with playful visual contrast.'],
   ['BaltiBoy', 'Classic cartoons', [], 'A place on the memory wall for animation rooted in familiar storytelling traditions.'],
-  ['Balabharatham', 'Classic cartoons', [], 'A connection between animation, cultural stories and childhood memories.'],
   ['Cartoon Network era', 'Classic cartoons', ['Comedy'], 'The shared feeling of after-school television and one more episode.'],
   ['Disney-era animation', 'Classic cartoons', ['Adventure'], 'Expressive animation, imagined worlds and stories that travel across generations.'],
 ].map(([title, genre, tags, note], index) => ({ title, genre, tags: [genre, ...tags], note, index }));

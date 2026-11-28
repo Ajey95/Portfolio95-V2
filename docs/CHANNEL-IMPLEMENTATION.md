@@ -65,9 +65,11 @@ Automated validation: 19 tests in 2 files passed. Production build passed. These
 
 The current owner instructions supersede the older matrix above in three places:
 - Storybook: one physical-style book, not six books on a shelf. Six illustrated Telugu pages, facing spreads on desktop, one leaf on phones; page turns, keyboard, swipe and translation controls.
-- Toonverse: real cartoon media sourced from the internet is explicitly requested. Keep the approved CRT, memory cards and home-TV stickers. The subsequent paper-cut-only redesign was withdrawn. All 20 favourites remain; each has a media source and selectable note, with genre filtering. Rare titles use official POGO/aha video embeds on explicit click.
+- Toonverse: real cartoon media sourced from the internet is explicitly requested. Keep the approved CRT, memory cards and home-TV stickers. The subsequent paper-cut-only redesign was withdrawn. 19 cartoon favourites remain; each has a media source and selectable note, with genre filtering. Rare titles use an official POGO video embed on explicit click.
 - Food/family: the owner supplied chicken biryani, kaju katli, and Dolly, a golden-brown retriever. These are now included without inventing other personal details.
 
 AI/Robotics/Projects retain the existing PRD implementations: source-backed project architecture and lessons, actual RFID/controller/output flow, roadmap distinguishing prototype from future robot drummer, muted opt-in rhythm bench, and five full shared case studies. The AI Lab also exposes the recorded Maatla demo.
 
 Current checks: 25 tests; desktop and 320px world checks; six mobile book pages; proper disabled boundaries and pause-mid-turn recovery; Toonverse filters/select/pause; food atmosphere; Dolly greeting; TV Explore after stickers. Physical iOS/Safari and slow-network performance are not measured. External GIF/video availability depends on providers.
+
+Latest correction: Bala Bharatam is removed entirely from Toonverse. Its owner-supplied image is the Storybook cover. Soft-page corner dragging supports forward/backward turns, short-drag return and pointer cancellation on desktop and portrait layouts. Current suite: 27 passing tests.

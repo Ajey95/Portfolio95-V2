@@ -166,13 +166,6 @@ export const toonMedia = [
     "title": "Krish, Trish and Baltiboy"
   },
   {
-    "video": "I4kZgVhD-sY",
-    "still": "https://i.ytimg.com/vi/I4kZgVhD-sY/hqdefault.jpg",
-    "source": "https://www.youtube.com/watch?v=I4kZgVhD-sY",
-    "provider": "aha on YouTube",
-    "title": "Bala Bharatham promo"
-  },
-  {
     "source": "https://giphy.com/stickers/cartoon-network-emea-transparent-cartoon-network-gumball-NDixcEayvZ8oiRbHEE",
     "title": "Angry Gumball Sticker by Cartoon Network EMEA - Find & Share on GIPHY",
     "animated": "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3EwZnM1dXVodDdsc2pqNjV4bjVta3R3Y2YwbjJiaWVrbmU3a2IxMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/NDixcEayvZ8oiRbHEE/giphy.webp",
@@ -193,4 +186,4 @@ export const toonMedia = [
     "provider": "GIPHY"
   }
 ];
-export const homeStickers = [5, 10, 15, 11, 6, 18];
+export const homeStickers = [5, 10, 15, 11, 6, 17];
