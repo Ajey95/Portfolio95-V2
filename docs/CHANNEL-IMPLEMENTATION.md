@@ -70,4 +70,4 @@ The current owner instructions supersede the older matrix above in three places:
 
 AI/Robotics/Projects retain the existing PRD implementations: source-backed project architecture and lessons, actual RFID/controller/output flow, roadmap distinguishing prototype from future robot drummer, muted opt-in rhythm bench, and five full shared case studies. The AI Lab also exposes the recorded Maatla demo.
 
-Current checks: 24 tests; desktop and 320px world checks; six mobile book pages; proper disabled boundaries and pause-mid-turn recovery; Toonverse filters/select/pause; food atmosphere; Dolly greeting; TV Explore after stickers. Physical iOS/Safari and slow-network performance are not measured. External GIF/video availability depends on providers.
+Current checks: 25 tests; desktop and 320px world checks; six mobile book pages; proper disabled boundaries and pause-mid-turn recovery; Toonverse filters/select/pause; food atmosphere; Dolly greeting; TV Explore after stickers. Physical iOS/Safari and slow-network performance are not measured. External GIF/video availability depends on providers.

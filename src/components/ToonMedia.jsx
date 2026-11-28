@@ -25,7 +25,8 @@ export default function ToonMedia({ media, title, animate = true, className = ''
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '80px' });
     observer.observe(host.current); return () => observer.disconnect();
   }, [media]);
+  const playing = visible && animate && motion;
   return <span ref={host} className={`toon-media ${media?.sticker ? 'is-cutout' : ''} ${className}`}>
-    {!failed && media ? <img src={visible && animate && motion && media.animated ? media.animated : media.still} alt={title} width={media.width || 480} height={media.height || 360} loading="lazy" onError={() => setFailed(true)}/> : <span className="toon-media-fallback">{title}<small>Picture unavailable · the story stays.</small></span>}
+    {!failed && media ? media.clip && playing ? <video src={media.clip} poster={media.still} autoPlay muted loop playsInline preload="none" aria-label={title || undefined} aria-hidden={title ? undefined : true} width={media.width || 480} height={media.height || 360} onError={() => setFailed(true)}/> : <img src={playing && media.animated ? media.animated : media.still} alt={title} width={media.width || 480} height={media.height || 360} loading="lazy" onError={() => setFailed(true)}/> : <span className="toon-media-fallback">{title}<small>Picture unavailable · the story stays.</small></span>}
   </span>;
 }

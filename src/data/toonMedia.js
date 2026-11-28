@@ -123,7 +123,7 @@ export const toonMedia = [
     "title": "Roll No. 21",
     "source": "https://tenor.com/view/roll-no-21-gif-13964046002218183748",
     "provider": "Tenor",
-    "animated": "https://media1.tenor.com/m/wcpB2rVtrEQAAAAC/roll-no-21.gif",
+    "clip": "https://media.tenor.com/wcpB2rVtrEQAAAPo/roll-no-21.mp4",
     "still": `${import.meta.env.BASE_URL}art/book/roll-no21-still.webp`,
     "width": 373,
     "height": 299

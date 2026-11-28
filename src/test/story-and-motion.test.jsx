@@ -45,6 +45,13 @@ describe('physical book navigation', () => {
 });
 
 describe('external animation controls', () => {
+  it('replaces a muted video with its poster when motion is paused', async () => {
+    const {container}=render(<ToonMedia media={{clip:'https://example.com/cartoon.mp4',still:'https://example.com/still.webp'}} title="Roll No. 21"/>);
+    expect(container.querySelector('video').muted).toBe(true);
+    await act(async()=>{document.documentElement.dataset.paused='true';});
+    expect(container.querySelector('video')).toBeNull();
+    expect(screen.getByRole('img',{name:'Roll No. 21'}).src).toContain('still.webp');
+  });
   it('switches a visible animated image to its still rendition when paused', async () => {
     const {container}=render(<ToonMedia media={{animated:'https://example.com/moving.webp',still:'https://example.com/still.gif'}} title="Cartoon"/>);
     expect(container.querySelector('img').src).toContain('moving.webp');
