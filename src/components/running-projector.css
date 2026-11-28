@@ -1,0 +1,24 @@
+.running-projector{display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.projector-mechanism{position:relative;height:100%;width:auto;aspect-ratio:1280/1184;flex:none;max-width:100%;isolation:isolate}
+.projector-body{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.projector-film{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+.film-edge{stroke:#160e09;stroke-width:17}.film-perforations{stroke:#bb925e;stroke-width:13;stroke-dasharray:3 7;animation:film-feed .4s linear infinite}.film-track{stroke:#3e2718;stroke-width:7}
+.projector-reel-plane{position:absolute;aspect-ratio:1;transform-style:preserve-3d;z-index:3;filter:drop-shadow(3px 2px 1px #120d08)}
+.supply-reel{left:35.9%;top:24.1%;width:39%;transform:translate(-50%,-50%) rotate(-7deg) rotateY(42deg)}
+.takeup-reel{left:11.4%;top:69%;width:32.5%;transform:translate(-50%,-50%) rotate(-7deg) rotateY(45deg)}
+.projector-rotor{display:block;width:100%;height:100%;animation:reel-spin 4s linear infinite;will-change:transform}
+.takeup-reel .projector-rotor{animation-duration:5.5s;animation-direction:reverse}
+.projector-axle{position:absolute;z-index:4;width:2.1%;height:2.9%;border-radius:50%;background:radial-gradient(circle at 35% 32%,#efd7a6,#a17a43 45%,#4a3018 85%);box-shadow:1px 1px 1px #1c100a;transform:translate(-50%,-50%)}
+.supply-axle{left:35.9%;top:24.1%}.takeup-axle{left:11.4%;top:69%}
+.projector-lens-glow{position:absolute;left:64%;top:49%;width:4%;height:10%;border-radius:50%;transform:translate(-50%,-50%) rotate(-7deg);background:radial-gradient(ellipse,#fff8c7a6,#ffd17a30 45%,transparent 70%);box-shadow:0 0 10px #ffcf6f66;z-index:4;animation:lens-breathe 1.7s ease-in-out infinite alternate}
+.running-projector[data-running=false] .projector-rotor,.running-projector[data-running=false] .film-perforations,.running-projector[data-running=false] .projector-lens-glow{animation-play-state:paused}
+.projector-idle .projector-lens-glow{opacity:.25}
+.cinema-beam{animation:beam-shimmer 2.3s ease-in-out infinite alternate}
+.cinema-beam:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 22% 75%,#ffdf9d90 0 1px,transparent 2px),radial-gradient(circle at 45% 48%,#ffecc166 0 1px,transparent 2px),radial-gradient(circle at 69% 28%,#ffecc155 0 1px,transparent 2px);animation:beam-dust-drift 5s ease-in-out infinite alternate}
+@keyframes reel-spin{to{transform:rotate(360deg)}}
+@keyframes film-feed{to{stroke-dashoffset:-20}}
+@keyframes lens-breathe{from{opacity:.6}to{opacity:.95}}
+@keyframes beam-shimmer{from{opacity:.65}to{opacity:.85}}
+@keyframes beam-dust-drift{to{transform:translate(7px,-18px)}}
+[data-paused=true] .cinema-beam,[data-paused=true] .cinema-beam:after,[data-hidden=true] .cinema-beam,[data-hidden=true] .cinema-beam:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.running-projector *,.cinema-beam,.cinema-beam:after{animation:none!important}}

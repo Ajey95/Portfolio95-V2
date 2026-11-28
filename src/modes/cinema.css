@@ -31,18 +31,18 @@
 .tv-knob{left:69.7%;top:29.4%;width:6%;min-width:32px}.tv-hold{left:69.6%;top:38.6%;width:4%;min-width:28px;border-radius:5px}
 .tv-knob:hover,.tv-knob:focus-visible,.tv-hold:hover,.tv-hold:focus-visible{box-shadow:0 0 18px #fff0b77a;outline:2px solid #f8de9c;outline-offset:2px}.tv-knob.turning{box-shadow:0 0 20px #ffd49080}
 .tv-hold[aria-pressed=true]{background:radial-gradient(#8c662f,#523a18);border:1px solid #b99456}.tv-hold svg{fill:currentColor}
-.tv-programme{position:absolute;left:34%;top:59%;width:31%;z-index:4}.tv-programme select{width:100%;min-height:30px;cursor:pointer;color:#fbe7b8;background:#30200fd9;border:1px solid #c2964a77;border-radius:2px;padding:3px 6px;font:clamp(9px,.85vw,12px) 'IBM Plex Mono',monospace;text-overflow:ellipsis}.tv-programme option{background:#30200f;color:#fff1cd}
-.broadcast-source{position:absolute;left:67%;top:59%;display:flex;align-items:center;gap:3px;min-height:30px;color:#f7dca2!important;text-decoration:none;font:10px 'IBM Plex Mono',monospace;z-index:4}
+
+
 
 @media(max-width:900px){
  .projector-on{--screen-left:12px;--screen-right:12px;--screen-top:12px;--projection-height:calc(100dvh - 145px)}
  .cinema-projector{left:8px;bottom:5px;width:165px;height:125px}.cinema-beam{left:110px;top:12px;width:calc(100vw - 122px);height:calc(100dvh - 82px);clip-path:polygon(0 100%,100% 0,100% 82%)}
  .projector-on .projection-exit{left:4px;top:4px}.projector-on .remote-dock{right:18px;bottom:20px}
- .lounge-stage{width:min(100%,calc(var(--projection-height) * 1.5))}.tv-programme select{font-size:11px}
+ .lounge-stage{width:min(100%,calc(var(--projection-height) * 1.5))}
 }
 @media(max-width:700px){
  .projector-on .inhabited-world{min-height:var(--projection-height)}.projector-on .world-inscription{min-height:0;padding:20px 25px 65px}.projector-on .world-inscription h2{font-size:36px}.projector-on .home-writing h2{font-size:45px}.projector-on .cafe-writing{padding-bottom:15px}.projector-on .direct-storybook .physical-library{padding:25px 12px 35px}.projector-on .direct-storybook .closed-folio{width:min(230px,65vw,46dvh)}
- .lounge-stage{width:max(100%,calc(var(--projection-height) * 2 / 3));aspect-ratio:2/3;max-width:none}.lounge-tv-glass{left:19.55%;top:33.4%;width:50.6%;height:25.2%;border-radius:13% / 9%}.tv-knob{left:78.7%;top:38.2%}.tv-hold{left:78.7%;top:44.8%}.tv-programme{left:19.5%;width:50.6%;top:61.1%}.tv-programme select{min-height:32px;font-size:10px}.broadcast-source{left:73%;top:61.1%;font-size:9px;min-height:32px}.tv-hold,.tv-knob{min-width:32px;min-height:0;height:clamp(24px,5.5%,44px)}
+ .lounge-stage{width:max(100%,calc(var(--projection-height) * 2 / 3));aspect-ratio:2/3;max-width:none}.lounge-tv-glass{left:19.55%;top:33.4%;width:50.6%;height:25.2%;border-radius:13% / 9%}.tv-knob{left:78.7%;top:38.2%}.tv-hold{left:78.7%;top:44.8%}.tv-hold,.tv-knob{min-width:32px;min-height:0;height:clamp(24px,5.5%,44px)}
 }
 @media(max-height:500px) and (min-width:701px){.projector-on{--screen-left:18vw;--screen-right:3vw;--screen-top:15px;--projection-height:calc(100dvh - 55px)}.cinema-projector{height:37dvh;width:20vw;left:0;bottom:6px}.cinema-beam{left:14vw;top:10dvh;width:70vw;height:83dvh}.projector-on .remote-dock{right:12px;bottom:7px}.lounge-stage{width:calc(var(--projection-height) * 1.5)}}
 @media(prefers-reduced-motion:reduce){.broadcast-static{display:none}}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { animationFavorites } from '../data/worlds';
 import { toonMedia } from '../data/toonMedia';
 import ToonMedia, { useMotionAllowed } from '../components/ToonMedia';
@@ -58,8 +58,6 @@ export default function ToonLounge() {
         if (automatic) { clearTimeout(transition.current); pending.current = null; setTuning(false); }
         setAutomatic(!automatic);
       }}>{!automatic && <Play size={18}/>}</button>
-      <label className="tv-programme"><span className="sr-only">Choose cartoon</span><select value={selected} onChange={event => tune(Number(event.target.value))}>{animationFavorites.map((item, i) => <option key={item.title} value={i}>{item.title}</option>)}</select></label>
-      <a className="broadcast-source" href={media.source} target="_blank" rel="noreferrer" aria-label={`Animation source: ${show.title}`}>Source <ArrowUpRight size={12}/></a>
       <span className="sr-only" role="status">{show.title}{!motion ? ' — motion paused' : !automatic ? ' — holding this show' : ' — automatic shows'}</span>
     </div>
   </section>;

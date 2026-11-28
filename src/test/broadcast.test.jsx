@@ -6,6 +6,8 @@ import { toonMedia } from '../data/toonMedia';
 
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); vi.unstubAllGlobals(); delete document.documentElement.dataset.paused; });
 
+const currentShow = () => screen.getByRole('status').textContent.split(' — ')[0];
+
 describe('living-room broadcast', () => {
   it('uses 5–10 second intervals and never immediately repeats a station', () => {
     expect(broadcastDelay(() => 0)).toBe(5000);
@@ -17,11 +19,12 @@ describe('living-room broadcast', () => {
       }
     }
   });
-  it('starts with the verified paired Tom & Jerry animation and offers every show', () => {
+  it('starts with the paired Tom & Jerry animation without dropdown or source link', () => {
     render(<ToonLounge/>);
     expect(screen.getByRole('img', { name: 'Tom & Jerry' }).src).toContain('RxttGNeBvkn19zlgXc');
     expect(toonMedia[10].sticker).toBe(false);
-    expect(screen.getByRole('combobox', {name:'Choose cartoon'}).options).toHaveLength(19);
+    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getByRole('img', {name:/sofa seen from behind/})).toBeTruthy();
   });
   it('plays a brief static transition, then changes the station at the requested interval', () => {
@@ -31,20 +34,20 @@ describe('living-room broadcast', () => {
     expect(container.querySelector('.broadcast-static')).toBeNull();
     act(()=>vi.advanceTimersByTime(1));
     expect(container.querySelector('.broadcast-static')).toBeTruthy();
-    expect(screen.getByRole('combobox').value).toBe('10');
+    expect(currentShow()).toBe('Tom & Jerry');
     act(()=>vi.advanceTimersByTime(STATIC_MS));
     expect(container.querySelector('.broadcast-static')).toBeNull();
-    expect(screen.getByRole('combobox').value).toBe('11');
+    expect(currentShow()).toBe('Scooby-Doo');
   });
   it('holds a show, allows manual tuning and clears timers on unmount', () => {
     vi.useFakeTimers(); vi.spyOn(Math,'random').mockReturnValue(0);
     const {unmount}=render(<ToonLounge/>);
     fireEvent.click(screen.getByRole('button',{name:'Hold this show'}));
     act(()=>vi.advanceTimersByTime(30000));
-    expect(screen.getByRole('combobox').value).toBe('10');
-    fireEvent.change(screen.getByRole('combobox'),{target:{value:'1'}});
+    expect(currentShow()).toBe('Tom & Jerry');
+    fireEvent.click(screen.getByRole('button',{name:'Tune another cartoon'}));
     act(()=>vi.advanceTimersByTime(STATIC_MS));
-    expect(screen.getByRole('img',{name:'Demon Slayer'})).toBeTruthy();
+    expect(screen.getByRole('img',{name:'Scooby-Doo'})).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Resume automatic shows'}));
     unmount(); expect(vi.getTimerCount()).toBe(0);
   });
@@ -54,9 +57,9 @@ describe('living-room broadcast', () => {
     fireEvent.click(screen.getByRole('button',{name:'Tune another cartoon'}));
     await act(async()=>{document.documentElement.dataset.paused='true';});
     expect(container.querySelector('.broadcast-static')).toBeNull();
-    expect(screen.getByRole('combobox').value).toBe('11');
+    expect(currentShow()).toBe('Scooby-Doo');
     act(()=>vi.advanceTimersByTime(30000));
-    expect(screen.getByRole('combobox').value).toBe('11');
+    expect(currentShow()).toBe('Scooby-Doo');
     expect(screen.getByRole('img',{name:'Scooby-Doo'}).src).toContain('giphy_s.gif');
   });
   it('keeps reduced-motion manual selection immediate with no automatic switching', () => {
@@ -64,9 +67,10 @@ describe('living-room broadcast', () => {
     vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()})));
     const {container}=render(<ToonLounge/>);
     act(()=>vi.advanceTimersByTime(20000));
-    expect(screen.getByRole('combobox').value).toBe('10');
-    fireEvent.change(screen.getByRole('combobox'),{target:{value:'18'}});
-    expect(screen.getByRole('combobox').value).toBe('18');
+    expect(currentShow()).toBe('Tom & Jerry');
+    vi.spyOn(Math,'random').mockReturnValue(0);
+    fireEvent.click(screen.getByRole('button',{name:'Tune another cartoon'}));
+    expect(currentShow()).toBe('Scooby-Doo');
     expect(container.querySelector('.broadcast-static')).toBeNull();
   });
   it('stops changing shows while the document is hidden', () => {
@@ -75,7 +79,7 @@ describe('living-room broadcast', () => {
     vi.spyOn(document,'hidden','get').mockReturnValue(true);
     fireEvent(document,new Event('visibilitychange'));
     act(()=>vi.advanceTimersByTime(30000));
-    expect(screen.getByRole('combobox').value).toBe('10');
+    expect(currentShow()).toBe('Tom & Jerry');
     expect(screen.getByRole('status').textContent).toContain('motion paused');
   });
 });

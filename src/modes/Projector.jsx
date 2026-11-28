@@ -4,6 +4,7 @@ import { channels } from '../data/channels';
 import ChannelContent from '../components/ChannelContent';
 import InhabitedWorld from '../worlds/InhabitedWorld';
 import ToonLounge from '../worlds/ToonLounge';
+import RunningProjector from '../components/RunningProjector';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/kalam/latin-400.css';
 import '@fontsource/kalam/latin-700.css';
@@ -62,7 +63,7 @@ export default function Projector({ route, navigate, paused, setPaused }) {
   const exit=()=>navigate({mode:'professional',page:isDetail?'project':'overview',...(isDetail?{id:route.id}:{})});
   return <div className={`projector-shell ${on?'projector-on':'projector-idle'}`} data-channel={channel.id}>
     <a className="projection-exit" href="#/professional/overview" onClick={event=>{if(!event.metaKey&&!event.ctrlKey){event.preventDefault();exit();}}} aria-label="Return to Professional mode" title="Professional mode"><LogOut size={19}/></a>
-    {!on ? <div className="projection-standby"><div className="projector-beam" aria-hidden="true"/><img className="projector-machine" src={`${import.meta.env.BASE_URL}art/projector/projector.png`} alt=""/><button className="projection-start" onClick={()=>tune(index)} aria-label="Turn projector on"><Power size={37}/></button></div> : <><div className="cinema-apparatus" aria-hidden="true"><div className="cinema-beam"/><img className="cinema-projector" src={`${import.meta.env.BASE_URL}art/projector/projector.png`} alt=""/></div><div ref={screen} className={`projection-screen world-page world-${channel.id}`} key={`${channel.id}-${route.id||''}`}>
+    {!on ? <div className="projection-standby"><div className="projector-beam" aria-hidden="true"/><RunningProjector className="projector-machine"/><button className="projection-start" onClick={()=>tune(index)} aria-label="Turn projector on"><Power size={37}/></button></div> : <><div className="cinema-apparatus" aria-hidden="true"><div className="cinema-beam"/><RunningProjector className="cinema-projector" running={!paused}/></div><div ref={screen} className={`projection-screen world-page world-${channel.id}`} key={`${channel.id}-${route.id||''}`}>
       <h1 className="sr-only">{channel.name}</h1>
       {isDetail || !['storybook','toonverse'].includes(channel.id) ? <InhabitedWorld id={channel.id} projectId={isDetail?route.id:undefined}/> : channel.id==='toonverse' ? <ToonLounge/> : <div className={`direct-world direct-${channel.id}`}><ChannelContent channel={channel} navigate={navigate}/></div>}
       <div className="projection-optics" aria-hidden="true"><div className="projection-grain"/></div>
