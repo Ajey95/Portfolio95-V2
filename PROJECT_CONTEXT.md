@@ -38,3 +38,9 @@ Nine original generated assets and seven concept references are in the repo. Nat
 ## Normal-zoom TV fix — 28 November 2026
 
 TV typography now uses the cabinet's container width, and the Explore action has a reserved bottom row. Browser checks covered all seven channels at eight viewport sizes (320–1920px wide, including short desktop and landscape phone layouts): no clipped/covered action or heading overlap. Storybook and AI Lab artwork were edited to remove moons; native moon icons were replaced. Current QA evidence is outside the repository in work/tv-zoom-fix.
+
+## Professional visual refresh — 28 November 2026
+
+The professional homepage replaces the circular monogram with an original transparent engineer-workspace illustration. `src/components/ProfessionalArt.jsx` shares decorative, aria-hidden Lucide stickers across project rows, skill groups, About and Contact. `src/professional.css` owns paper/forest/rust styling, desktop and mobile layout, and the illustrated homepage. Creative worlds retain their palettes and TV interaction.
+
+The illustration is fictional decoration, not a photograph of owned equipment. No profile, project status, qualifications, source pins or evidence claims changed. Browser QA covered overview/projects/about/contact at 320, 390, 768 and 1280px, plus 1536x1024 concept review. No horizontal overflow or broken assets observed. Filters, case-study navigation and Multiverse entry/return were exercised. See docs/PROFESSIONAL-DESIGN.md for design decisions and provenance.
